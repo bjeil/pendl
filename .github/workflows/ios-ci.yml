@@ -4,12 +4,15 @@ on:
   push:
     branches:
       - main
-      - "feat/**"
   pull_request:
+
+concurrency:
+  group: ios-ci-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   build-and-test:
-    runs-on: macos-15
+    runs-on: macos-latest
     timeout-minutes: 20
 
     steps:

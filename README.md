@@ -81,4 +81,4 @@ Sources/PendlApp/            # Hovedapp i SwiftUI (iOS 17+)
 
 - **WidgetKit-oppdatering:** iOS styrer selv hvor ofte widgets oppdateres (typisk hvert 10–20 min ved normal bruk). Flere fremtidige tidslinjepunkter legges inn for å holde nedtellinger (`4 min`) og avgangsfjerning oppdatert lokalt mellom API-kall.
 - **Bakgrunnsposisjon:** Automatisk bytte mellom Sandnes og Stavanger mens appen er lukket krever posisjonstilgang **«Alltid»**. Uten dette brukes sist kjente posisjon og manuell overstyring i widgeten.
-- **Ingen Linux-kompilering av iOS UI:** Repoet inkluderer en GitHub Actions-arbeidsflyt på `macos-15` (`.github/workflows/ios-ci.yml`) som kjører `swift test`, `xcodegen generate` og `xcodebuild` for iOS Simulator.
+- **Ingen Linux-kompilering av iOS UI:** Repoet inkluderer en GitHub Actions-arbeidsflyt på `macos-latest` (`.github/workflows/ios-ci.yml`) som kjører `swift test`, `xcodegen generate` og `xcodebuild` for iOS Simulator.
