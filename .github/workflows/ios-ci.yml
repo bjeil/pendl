@@ -11,7 +11,25 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build-and-test:
+  core-tests:
+    name: PendlCore tests (Linux)
+    runs-on: ubuntu-latest
+    container: swift:6.0
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Show Swift version
+        run: swift --version
+
+      - name: Run PendlCore unit tests
+        working-directory: Packages/PendlCore
+        run: swift test
+
+  ios-build:
+    name: iOS build (macOS)
     runs-on: macos-latest
     timeout-minutes: 20
 

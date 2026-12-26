@@ -119,7 +119,7 @@ struct ProfileEditorView: View {
                                     } label: {
                                         let isFav = appState.configuration.smallWidgetRouteId == route.id
                                         Image(systemName: isFav ? "star.fill" : "star")
-                                            .foregroundStyle(isFav ? .yellow : .secondary)
+                                            .foregroundStyle(isFav ? Color.yellow : Color.secondary)
                                     }
                                     .buttonStyle(.plain)
                                     .accessibilityLabel("Favoritt i liten widget")

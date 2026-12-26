@@ -1,5 +1,17 @@
 import Foundation
 
+public struct ProfileDistance: Identifiable, Equatable, Sendable {
+    public let profile: CommuteProfile
+    public let distance: Double
+
+    public var id: UUID { profile.id }
+
+    public init(profile: CommuteProfile, distance: Double) {
+        self.profile = profile
+        self.distance = distance
+    }
+}
+
 public enum ProfileResolver {
     public static func resolve(
         configuration: PendlConfiguration,
@@ -71,20 +83,20 @@ public enum ProfileResolver {
     public static func distancesToProfiles(
         from coordinate: GeoCoordinate,
         profiles: [CommuteProfile]
-    ) -> [(profile: CommuteProfile, distance: Double)] {
+    ) -> [ProfileDistance] {
         profiles
-            .compactMap { profile -> (profile: CommuteProfile, distance: Double)? in
+            .compactMap { profile -> ProfileDistance? in
                 guard let loc = profile.location else { return nil }
-                return (profile, coordinate.distance(to: loc.coordinate))
+                return ProfileDistance(profile: profile, distance: coordinate.distance(to: loc.coordinate))
             }
             .sorted { $0.distance < $1.distance }
     }
 
     private static func pickWithHysteresis(
-        candidates: [(profile: CommuteProfile, distance: Double)],
+        candidates: [ProfileDistance],
         previousProfileId: UUID?,
         hysteresisMeters: Double
-    ) -> (entry: (profile: CommuteProfile, distance: Double), usedHysteresis: Bool) {
+    ) -> (entry: ProfileDistance, usedHysteresis: Bool) {
         let closest = candidates[0]
         guard let previousProfileId,
               candidates.count >= 2,

@@ -59,7 +59,7 @@ struct SettingsView: View {
                     )
                     if !distances.isEmpty {
                         Section {
-                            ForEach(distances, id: \.profile.id) { entry in
+                            ForEach(distances) { entry in
                                 LabeledContent(entry.profile.name) {
                                     Text(formatMeters(entry.distance))
                                         .font(.subheadline.monospacedDigit())
@@ -94,7 +94,7 @@ struct SettingsView: View {
                 Section("Widget og lagring") {
                     LabeledContent("Delt lagring (App Group)") {
                         Text(appState.store.isUsingAppGroup ? "Aktiv" : "Lokal fallback")
-                            .foregroundStyle(appState.store.isUsingAppGroup ? .green : .orange)
+                            .foregroundStyle(appState.store.isUsingAppGroup ? Color.green : Color.orange)
                     }
 
                     LabeledContent("Container-ID") {

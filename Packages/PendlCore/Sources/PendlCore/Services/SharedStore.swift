@@ -17,14 +17,23 @@ public final class SharedStore: @unchecked Sendable {
         if let baseDirectory {
             self.baseDirectory = baseDirectory
             self.isUsingAppGroup = false
-        } else if let container = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroupIdentifier) {
-            self.baseDirectory = container.appendingPathComponent("Pendl", isDirectory: true)
-            self.isUsingAppGroup = true
         } else {
+            #if os(iOS) || os(macOS)
+            if let container = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroupIdentifier) {
+                self.baseDirectory = container.appendingPathComponent("Pendl", isDirectory: true)
+                self.isUsingAppGroup = true
+            } else {
+                let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
+                    ?? URL(fileURLWithPath: NSTemporaryDirectory(), isDirectory: true)
+                self.baseDirectory = appSupport.appendingPathComponent("Pendl", isDirectory: true)
+                self.isUsingAppGroup = false
+            }
+            #else
             let appSupport = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask).first
                 ?? URL(fileURLWithPath: NSTemporaryDirectory(), isDirectory: true)
             self.baseDirectory = appSupport.appendingPathComponent("Pendl", isDirectory: true)
             self.isUsingAppGroup = false
+            #endif
         }
 
         let enc = JSONEncoder()

@@ -122,7 +122,7 @@ struct DeparturesView: View {
                 Text(title)
                     .font(.subheadline.weight(isSelected ? .semibold : .regular))
             }
-            .foregroundStyle(isSelected ? .white : .primary)
+            .foregroundStyle(isSelected ? Color.white : Color.primary)
             .padding(.horizontal, 14)
             .padding(.vertical, 8)
             .background(
@@ -239,7 +239,7 @@ private struct RouteCardView: View {
                                     .frame(width: 6, height: 6)
                                 Text(dep.isCancelled ? "Innst." : dep.compactDisplay(from: now))
                                     .font(.subheadline.weight(.bold))
-                                    .foregroundStyle(dep.isCancelled ? .red : .primary)
+                                    .foregroundStyle(dep.isCancelled ? Color.red : Color.primary)
                                     .lineLimit(1)
                             }
                             HStack(spacing: 3) {

@@ -6,7 +6,7 @@ import WidgetKit
 /// Interactive widget button intent to cycle or directly select a commute profile.
 struct SwitchProfileIntent: AppIntent {
     static var title: LocalizedStringResource = "Bytt pendlerprofil"
-    static var description = IntentDescription("Bytter mellom automatisk stedsvalg og lagrede pendlerprofiler (f.eks. Sandnes og Stavanger).")
+    static var description: IntentDescription? = IntentDescription("Bytter mellom automatisk stedsvalg og lagrede pendlerprofiler (f.eks. Sandnes og Stavanger).")
     static var openAppWhenRun: Bool = false
 
     @Parameter(title: "Profil-ID")
@@ -42,7 +42,7 @@ struct SwitchProfileIntent: AppIntent {
 /// Interactive widget button intent to force-refresh departures from Entur.
 struct RefreshDeparturesIntent: AppIntent {
     static var title: LocalizedStringResource = "Oppdater avganger"
-    static var description = IntentDescription("Henter ferske avganger fra Entur for aktiv profil.")
+    static var description: IntentDescription? = IntentDescription("Henter ferske avganger fra Entur for aktiv profil.")
     static var openAppWhenRun: Bool = false
 
     init() {}

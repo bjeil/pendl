@@ -17,7 +17,7 @@ struct MediumWidgetView: View {
                     HStack(spacing: 4) {
                         Image(systemName: entry.selectionMode.isAutomatic ? "location.fill" : "hand.tap.fill")
                             .font(.system(size: 10, weight: .bold))
-                            .foregroundStyle(entry.selectionMode.isAutomatic ? .blue : .orange)
+                            .foregroundStyle(entry.selectionMode.isAutomatic ? Color.blue : Color.orange)
                         Text(profile.name)
                             .font(.system(size: 13, weight: .bold))
                             .foregroundStyle(.primary)
@@ -132,7 +132,7 @@ struct MediumWidgetView: View {
         VStack(alignment: .center, spacing: 0) {
             Text(dep.isCancelled ? "Innst." : dep.compactDisplay(from: entry.date))
                 .font(.system(size: 10.5, weight: .bold, design: .rounded))
-                .foregroundStyle(dep.isCancelled ? .red : .primary)
+                .foregroundStyle(dep.isCancelled ? Color.red : Color.primary)
                 .lineLimit(1)
                 .minimumScaleFactor(0.8)
             HStack(spacing: 2) {
@@ -155,7 +155,7 @@ struct MediumWidgetView: View {
         .padding(.vertical, 3)
         .background(
             RoundedRectangle(cornerRadius: 6, style: .continuous)
-                .fill(.quaternary.opacity(0.75))
+                .fill(Color.secondary.opacity(0.14))
         )
     }
 }

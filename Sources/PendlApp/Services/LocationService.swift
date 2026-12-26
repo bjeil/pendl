@@ -10,7 +10,7 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
     private let manager = CLLocationManager()
     private let store: SharedStore
 
-    var authorizationStatus: CLAuthorizationStatus
+    var authorizationStatus: CLAuthorizationStatus = .notDetermined
     var lastCoordinate: GeoCoordinate?
     var lastUpdated: Date?
     var lastError: String?
@@ -19,11 +19,12 @@ final class LocationService: NSObject, CLLocationManagerDelegate {
 
     init(store: SharedStore = .shared) {
         self.store = store
-        self.authorizationStatus = manager.authorizationStatus
         let config = store.loadConfiguration()
         self.lastCoordinate = config.lastKnownCoordinate
         self.lastUpdated = config.lastLocationUpdate
         super.init()
+
+        self.authorizationStatus = manager.authorizationStatus
 
         manager.delegate = self
         manager.desiredAccuracy = kCLLocationAccuracyHundredMeters

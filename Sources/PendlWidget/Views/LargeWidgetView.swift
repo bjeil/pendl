@@ -14,7 +14,7 @@ struct LargeWidgetView: View {
             // Interactive profile selector strip
             HStack(spacing: 5) {
                 profilePill(title: "Auto", icon: "location.fill", isSelected: entry.selectionMode.isAutomatic, profileId: "auto")
-                ForEach(entry.profiles.prefix(3)) { candidate in
+                ForEach(Array(entry.profiles.prefix(3))) { candidate in
                     let isSelected = entry.selectionMode == .manual(candidate.id)
                     profilePill(
                         title: candidate.name,
@@ -98,7 +98,7 @@ struct LargeWidgetView: View {
                     .font(.system(size: 11, weight: isSelected ? .bold : .medium))
                     .lineLimit(1)
             }
-            .foregroundStyle(isSelected ? .white : .primary)
+            .foregroundStyle(isSelected ? Color.white : Color.primary)
             .padding(.horizontal, 8)
             .padding(.vertical, 4)
             .background(
@@ -157,7 +157,7 @@ struct LargeWidgetView: View {
                                     .frame(width: 5, height: 5)
                                 Text(dep.isCancelled ? "Innstilt" : dep.compactDisplay(from: entry.date))
                                     .font(.system(size: 12, weight: .bold, design: .rounded))
-                                    .foregroundStyle(dep.isCancelled ? .red : .primary)
+                                    .foregroundStyle(dep.isCancelled ? Color.red : Color.primary)
                                     .lineLimit(1)
                             }
                             HStack(spacing: 3) {
@@ -181,7 +181,7 @@ struct LargeWidgetView: View {
                         .padding(.vertical, 5)
                         .background(
                             RoundedRectangle(cornerRadius: 8, style: .continuous)
-                                .fill(.quaternary.opacity(0.65))
+                                .fill(Color.secondary.opacity(0.14))
                         )
                     }
                 }
@@ -190,7 +190,7 @@ struct LargeWidgetView: View {
         .padding(8)
         .background(
             RoundedRectangle(cornerRadius: 10, style: .continuous)
-                .fill(.secondary.opacity(0.08))
+                .fill(Color.secondary.opacity(0.08))
         )
     }
 }

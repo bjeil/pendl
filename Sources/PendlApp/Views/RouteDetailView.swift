@@ -50,7 +50,7 @@ struct RouteDetailView: View {
                             .foregroundStyle(.green)
                         Label("Rutetabell", systemImage: "circle.fill")
                             .font(.caption2)
-                            .foregroundStyle(.secondary.opacity(0.6))
+                            .foregroundStyle(Color.secondary.opacity(0.6))
                         Label("Forsinket", systemImage: "clock.badge.exclamationmark")
                             .font(.caption2)
                             .foregroundStyle(.orange)
@@ -95,7 +95,7 @@ struct RouteDetailView: View {
                 } label: {
                     let isFav = appState.configuration.smallWidgetRouteId == route.id
                     Image(systemName: isFav ? "star.fill" : "star")
-                        .foregroundStyle(isFav ? .yellow : .secondary)
+                        .foregroundStyle(isFav ? Color.yellow : Color.secondary)
                 }
                 .accessibilityLabel("Bruk i liten widget")
             }

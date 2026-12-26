@@ -71,7 +71,7 @@ struct SmallWidgetView: View {
                                 }
                                 Text(dep.isCancelled ? "Innst." : dep.compactDisplay(from: entry.date))
                                     .font(.system(size: 11, weight: .medium))
-                                    .foregroundStyle(dep.isCancelled ? .red : .secondary)
+                                    .foregroundStyle(dep.isCancelled ? Color.red : Color.secondary)
                             }
                         }
                     }

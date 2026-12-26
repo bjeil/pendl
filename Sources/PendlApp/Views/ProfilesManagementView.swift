@@ -132,7 +132,7 @@ private struct NewProfileSheet: View {
                                 Image(systemName: symbol)
                                     .font(.title3)
                                     .frame(width: 40, height: 40)
-                                    .foregroundStyle(symbolName == symbol ? .white : .primary)
+                                    .foregroundStyle(symbolName == symbol ? Color.white : Color.primary)
                                     .background(
                                         RoundedRectangle(cornerRadius: 10, style: .continuous)
                                             .fill(symbolName == symbol ? Color.accentColor : Color.secondary.opacity(0.15))
