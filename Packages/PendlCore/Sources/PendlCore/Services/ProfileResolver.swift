@@ -44,16 +44,21 @@ public enum ProfileResolver {
                 }
 
                 if !inside.isEmpty {
-                    let chosen = pickWithHysteresis(
-                        candidates: inside,
-                        previousProfileId: configuration.lastDetectedProfileId,
-                        hysteresisMeters: hysteresisMeters
-                    )
-                    let reason: ProfileResolutionReason = (chosen.usedHysteresis) ? .hysteresisKeptPrevious : .insideRadius
+                    let closestInside = inside[0]
+                    if let previousProfileId = configuration.lastDetectedProfileId,
+                       previousProfileId != closestInside.profile.id,
+                       let previous = measured.first(where: { $0.profile.id == previousProfileId }),
+                       previous.distance - closestInside.distance <= hysteresisMeters {
+                        return ResolvedProfile(
+                            profile: previous.profile,
+                            reason: .hysteresisKeptPrevious,
+                            distanceMeters: previous.distance
+                        )
+                    }
                     return ResolvedProfile(
-                        profile: chosen.entry.profile,
-                        reason: reason,
-                        distanceMeters: chosen.entry.distance
+                        profile: closestInside.profile,
+                        reason: .insideRadius,
+                        distanceMeters: closestInside.distance
                     )
                 }
 
