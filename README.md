@@ -33,6 +33,7 @@ Prosjektet bruker [XcodeGen](https://github.com/yonaskolb/XcodeGen) slik at `Pen
    - Åpne **Signing & Capabilities** for både `Pendl` og `PendlWidget`.
    - Velg ditt Apple **Team**.
    - Kontroller at **App Groups** har `group.no.bjeil.pendl` aktivert på begge targets. *(Merk: App Groups krever betalt Apple Developer Program-konto på fysisk enhet. Uten App Group faller lagringen automatisk tilbake til lokal `Application Support/Pendl`, slik at appen fortsatt kan kjøres, men appen og widgeten deler ikke lenger innstillinger/cache.)*
+   - Se [docs/DEPLOY.md](docs/DEPLOY.md) for komplett steg-for-steg-guide for installasjon på to iPhones (TestFlight, direkte Xcode-installasjon og gratis Apple-ID).
 
 ## Arkitektur
 
